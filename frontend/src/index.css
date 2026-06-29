@@ -1,0 +1,8 @@
+@import "tailwindcss";
+body{
+  background: linear-gradient(
+   to right,
+   #ffffff,
+   #eff6ff
+);
+}
