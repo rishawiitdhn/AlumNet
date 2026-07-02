@@ -61,8 +61,11 @@ const RequestList = () => {
             setIsSidebarOpen={setIsSidebarOpen}
             alumni={alumni}
           />
+          {alumni && alumni.isApproved === false && <div className="flex justify-center m-5">
+            <p className="text-red-500 text-lg font-medium bg-blue-300 py-1 px-3 rounded-xl">You are not Verified till now!</p>
+          </div> }
           {/* DASHBOARD BODY */}
-          <main className="p-4 lg:p-8 space-y-6 max-w-350 w-full mx-auto">
+          {alumni && alumni.isApproved === true && <main className="p-4 lg:p-8 space-y-6 max-w-350 w-full mx-auto">
             {/* LOWER SECTION GRID */}
             <div className="grid grid-cols-1 xl:grid-cols-3 gap-6 items-start">
               {/* LEFT 2 COLUMNS (Requests & Active Mentorships) */}
@@ -107,7 +110,7 @@ const RequestList = () => {
                 </div>
               </div>
             </div>
-          </main>
+          </main>}
         </div>
 
         {/* Mobile Sidebar Overlay */}

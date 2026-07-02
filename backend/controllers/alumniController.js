@@ -71,3 +71,23 @@ module.exports.getAllRequests = async (req, res) => {
         console.log("Error fetching All mentorship req: ", err);
     }
 }
+
+module.exports.getActiveMentorships = async (req, res) => {
+    try{
+        const activeMentorships = await MentorshipRequest.find({status: "accepted"});
+        res.json(activeMentorships);
+    }catch(err){
+        res.status(500).json({ message: "server error" });
+        console.log("Error fetching Active Mentorships: ", err);
+    }
+}
+
+module.exports.getPendingRequests = async (req, res) => {
+    try{
+        const pendingRequests = await MentorshipRequest.find({status: "pending"});
+        res.json(pendingRequests);
+    }catch(err){
+        res.status(500).json({ message: "server error" });
+        console.log("Error fetching Active Mentorships: ", err);
+    }
+}

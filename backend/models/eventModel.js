@@ -9,10 +9,18 @@ const eventSchema = new mongoose.Schema(
 
     description: {
       type: String,
+      required: true
+    },
+
+    mode: {
+      type: String,
+      enum: ["offline", "online"],
+      required: true,
     },
 
     venue: {
       type: String,
+      required: true,
     },
 
     date: {

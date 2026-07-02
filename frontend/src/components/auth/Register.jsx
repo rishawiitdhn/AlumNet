@@ -15,12 +15,15 @@ import CloseIcon from "@mui/icons-material/Close";
 import { FiPlusCircle } from "react-icons/fi";
 import Button from "@mui/material/Button";
 const BASE_URL = import.meta.env.VITE_API_URL;
+import { useAuth } from "../../AuthContext";
 
 const Register = () => {
+  const { currUser, setCurrUser, currRole, setCurrRole } = useAuth();
   const Navigate = useNavigate();
   const [role, setRole] = useState("");
   const [skills, setSkills] = useState([]);
   const [skillVal, setSkillVal] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
 
   const {
     register,
@@ -30,6 +33,7 @@ const Register = () => {
 
   const onSubmit = async (data) => {
     try {
+      setIsLoading(true);
       const result = await axios.post(`${BASE_URL}/register`, {
         name: data.name,
         email: data.email,
@@ -50,14 +54,20 @@ const Register = () => {
       localStorage.setItem("token", result.data.token);
       localStorage.setItem("userId", result.data.userId);
       localStorage.setItem("role", result.data.role);
+      setCurrUser(result.data.userId);
+      setCurrRole(result.data.role);
 
-      toast.success("Welcome to AlumNet!!");
-      Navigate("/");
+      setTimeout(()=>{
+        setIsLoading(false);
+        toast.success("Welcome to AlumNet!!");
+        Navigate("/");
+      }, 2000);
     } catch (err) {
       console.error("Error registering user: ", err);
       if (err.response && err.response.data) {
         toast.error(err.response.data.message);
       }
+      setIsLoading(false);
     }
   };
 
@@ -189,50 +199,54 @@ const Register = () => {
             </FormControl>
 
             {/* Batch */}
-            {role!=="admin" && <div className="mb-4">
-              <label className="block mb-2 font-medium" htmlFor="batch">
-                Batch
-              </label>
+            {role !== "admin" && (
+              <div className="mb-4">
+                <label className="block mb-2 font-medium" htmlFor="batch">
+                  Batch
+                </label>
 
-              <input
-                type="number"
-                placeholder="Enter your Batch"
-                id="batch"
-                className="w-full border border-gray-300 rounded-lg px-4 py-2 outline-none focus:ring-2 focus:ring-blue-500"
-                {...register("batch", {
-                  required: "* This is a required field.",
-                  minLength: { value: 4, message: "* Year should be valid" },
-                  maxLength: { value: 4, message: "* Year should be valid" },
-                })}
-              />
+                <input
+                  type="number"
+                  placeholder="Enter your Batch"
+                  id="batch"
+                  className="w-full border border-gray-300 rounded-lg px-4 py-2 outline-none focus:ring-2 focus:ring-blue-500"
+                  {...register("batch", {
+                    required: "* This is a required field.",
+                    minLength: { value: 4, message: "* Year should be valid" },
+                    maxLength: { value: 4, message: "* Year should be valid" },
+                  })}
+                />
 
-              {errors.batch && (
-                <p className="text-red-500 text-sm font-semibold mt-1">
-                  {errors.batch.message}
-                </p>
-              )}
-            </div>}
+                {errors.batch && (
+                  <p className="text-red-500 text-sm font-semibold mt-1">
+                    {errors.batch.message}
+                  </p>
+                )}
+              </div>
+            )}
 
             {/* Bio */}
-            {role!=="admin" && <div className="mb-4">
-              <label className="block mb-2 font-medium" htmlFor="bio">
-                Bio
-              </label>
+            {role !== "admin" && (
+              <div className="mb-4">
+                <label className="block mb-2 font-medium" htmlFor="bio">
+                  Bio
+                </label>
 
-              <input
-                type="text"
-                placeholder="Enter your Bio"
-                id="bio"
-                className="w-full border border-gray-300 rounded-lg px-4 py-2 outline-none focus:ring-2 focus:ring-blue-500"
-                {...register("bio")}
-              />
+                <input
+                  type="text"
+                  placeholder="Enter your Bio"
+                  id="bio"
+                  className="w-full border border-gray-300 rounded-lg px-4 py-2 outline-none focus:ring-2 focus:ring-blue-500"
+                  {...register("bio")}
+                />
 
-              {errors.bio && (
-                <p className="text-red-500 text-sm font-semibold mt-1">
-                  {errors.bio.message}
-                </p>
-              )}
-            </div>}
+                {errors.bio && (
+                  <p className="text-red-500 text-sm font-semibold mt-1">
+                    {errors.bio.message}
+                  </p>
+                )}
+              </div>
+            )}
 
             {/* Company */}
             {role === "alumni" && (
@@ -401,11 +415,11 @@ const Register = () => {
               </div>
             )}
             <button
-              disabled={isSubmitting}
+              disabled={isSubmitting || isLoading}
               type="submit"
-              className={`w-full bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg transition mt-4 ${isSubmitting ? "cursor-not-allowed opacity-50" : "cursor-pointer"}`}
+              className={`w-full bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg transition mt-4 ${isSubmitting || isLoading ? "cursor-not-allowed opacity-50" : "cursor-pointer"}`}
             >
-              Register
+              {isLoading ? <Loader/> : <p>Login</p>}
             </button>
           </form>
         </div>

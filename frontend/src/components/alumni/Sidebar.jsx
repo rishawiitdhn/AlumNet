@@ -16,7 +16,6 @@ import {
 } from "react-icons/lu";
 import { IoSchoolOutline } from "react-icons/io5";
 import SidebarLink from "./SidebarLink";
-import ChecklistItem from "./CheckList";
 import { useNavigate } from "react-router-dom";
 import { useLocation } from "react-router-dom";
 const BASE_URL = import.meta.env.VITE_API_URL;
@@ -92,8 +91,8 @@ export default function Sidebar({ isSidebarOpen }) {
           <SidebarLink
             icon={LuCalendar}
             label="Events"
-            onClick={() => Navigate("/")}
-            active={location.pathname === "/"}
+            onClick={() => Navigate("/alumni/events")}
+            active={location.pathname === "/alumni/events"}
           />
           <SidebarLink
             icon={LuUsers}
@@ -102,27 +101,6 @@ export default function Sidebar({ isSidebarOpen }) {
             active={location.pathname === "/alumni/alumniDirectory"}
           />
         </nav>
-      </div>
-
-      {/* Sidebar Footer Card */}
-      <div className="space-y-4">
-        <div className="bg-blue-50 rounded-2xl p-4 text-center relative overflow-hidden">
-          <div className="absolute -bottom-6 -right-6 w-24 h-24 bg-blue-100 rounded-full opacity-50 pointer-events-none" />
-          <h4 className="font-bold text-sm text-blue-900 mb-1">
-            Make an Impact
-          </h4>
-          <p className="text-xs text-blue-700 mb-3 px-2">
-            Share your knowledge and help students grow in their careers.
-          </p>
-          <button className="bg-blue-600 text-white text-xs font-semibold py-2 px-4 rounded-xl w-full hover:bg-blue-700 transition">
-            Become a Mentor
-          </button>
-        </div>
-
-        <button className="flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-red-500 hover:bg-red-50 rounded-xl w-full transition">
-          <LuLogOut size={18} />
-          Logout
-        </button>
       </div>
     </aside>
   );

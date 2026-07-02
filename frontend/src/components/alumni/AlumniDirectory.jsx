@@ -58,7 +58,11 @@ const AlumniDirectory = () => {
     const getAllAlumnis = async () => {
       try {
         const res = await axios.get(`${BASE_URL}/student/alumnis`);
-        setAlumnis(res.data);
+      
+        const alumniArray = res.data;
+        
+        const filteredAlumni = alumniArray.filter((alumni) => alumni.isApproved === true);
+        setAlumnis(filteredAlumni);
 
         const uniqueCompanyList = [...new Set(res.data.map((a) => a.company))];
         setCompanyList(uniqueCompanyList);
@@ -135,7 +139,7 @@ const AlumniDirectory = () => {
   }
   return (
     <>
-      <div className="container flex flex-col bg-gray-100 min-w-screen">
+      <div className="container flex flex-col bg-gray-100">
         <div className="bg-slate-50 min-h-screen py-8 px-4 sm:px-6 lg:px-8">
           <div className="max-w-7xl mx-auto">
             {/* ================= HEADER ================= */}

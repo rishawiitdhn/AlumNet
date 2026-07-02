@@ -1,6 +1,7 @@
 import React from "react";
 import { NavLink } from "react-router-dom";
-const NavbarLinks = ({role}) => {
+const NavbarLinks = () => {
+  const role = localStorage.getItem("role");
   return (
     <>
       <NavLink
@@ -21,17 +22,25 @@ const NavbarLinks = ({role}) => {
         Alumni Directory
       </NavLink>
 
-      {role!=="admin" && <NavLink
-        to="/mentors"
-        className={({ isActive }) =>
-          `hover:text-[#2563EB] transition-colors ${isActive ? "text-[#2563EB] border-b-2" : ""}`
-        }
-      >
-        Mentorship
-      </NavLink>}
+      {role !== "admin" && (
+        <NavLink
+          to="/mentors"
+          className={({ isActive }) =>
+            `hover:text-[#2563EB] transition-colors ${isActive ? "text-[#2563EB] border-b-2" : ""}`
+          }
+        >
+          Mentorship
+        </NavLink>
+      )}
 
       <NavLink
-        to={role==="alumni" ? "/alumni/events" : "student/events"}
+        to={
+          role === "admin"
+            ? "/admin/events"
+            : role === "student"
+              ? "/student/events"
+              : "/alumni/events"
+        }
         className={({ isActive }) =>
           `hover:text-[#2563EB] transition-colors ${isActive ? "text-[#2563EB] border-b-2" : ""}`
         }

@@ -14,13 +14,14 @@ module.exports.getAllStudents = async (req, res) => {
 
 module.exports.createEvent = async (req, res) => {
   try {
-    const { title, description, venue, date, userId } = req.body();
+    const { title, description, venue, date, userId, mode } = req.body;
     const newEvent = new Event({
       title,
       description,
       venue,
       date,
       createdBy: userId,
+      mode
     });
     const result = await newEvent.save();
     res.send(result);
@@ -30,10 +31,21 @@ module.exports.createEvent = async (req, res) => {
   }
 };
 
+module.exports.getAllEvents = async (req, res) => {
+  try{
+    const now = new Date();
+    const result = await Event.deleteMany({date: {$lt: now}});
+    const events = await Event.find({});
+    res.send(events);
+  }catch(err){
+    res.status(500).json({ message: "server error" });
+    console.log("Error during fetching all events: ", err);
+  }
+}
 module.exports.updateEvent = async (req, res) => {
   try {
     const { eventId } = req.params;
-    const { title, description, venue, date, userId } = req.body();
+    const { title, description, venue, date, userId } = req.body;
     const event = await Event.findById(eventId);
     if (!event) {
       return res
@@ -79,8 +91,8 @@ module.exports.approveAlumni = async (req, res) => {
         .status(404)
         .json({ message: "Alumni not found." });
         }
-        alumni.isApproved = (!alumni.isApproved);
-        const result = await User.save();
+        alumni.isApproved = !(alumni.isApproved);
+        const result = await alumni.save();
         res.json(result);
     }catch(err){
         res.status(500).json({ message: "server error" });

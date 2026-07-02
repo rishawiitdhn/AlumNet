@@ -54,14 +54,14 @@ const userSchema = new mongoose.Schema(
     linkedin: {
       type: String,
     },
-
+    
     bio: {
       type: String,
     },
 
     isApproved: {
       type: Boolean,
-      default: true,
+      default: false,
     },
   },
   { timestamps: true },

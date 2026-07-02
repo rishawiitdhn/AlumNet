@@ -18,6 +18,7 @@ const AlumniProfile = () => {
   const [alumni, setAlumni] = useState({});
   const [isRequested, setIsRequested] = useState(false);
   const [status, setStatus] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false); // this state for admin viewing alumni profile and work for doing idleness of button during approving
 
   const studentId = localStorage.getItem("userId");
   const role = localStorage.getItem("role");
@@ -48,7 +49,7 @@ const AlumniProfile = () => {
       });
       setIsRequested(true);
       setStatus(res.data.status);
-      toast.success("Message sent")
+      toast.success("Message sent");
       handleClose();
     } catch (err) {
       console.log("Error during sending mentor request: ", err);
@@ -58,6 +59,18 @@ const AlumniProfile = () => {
     }
   };
 
+  const handleApprove = async (id) => {
+    try {
+      setIsSubmitting(true);
+      const res = await axios.patch(`${BASE_URL}/admin/approve/${id}`);
+      setIsSubmitting(false);
+    } catch (err) {
+      console.log("Error during approving user: ", err);
+      if (err.response && err.response.data) {
+        toast.error(err.response.data.message);
+      }
+    }
+  };
   //   Access alumni profile
   useEffect(() => {
     const getAlumni = async () => {
@@ -73,23 +86,25 @@ const AlumniProfile = () => {
     };
     getAlumni();
 
-    const getMentorshipRequests = async() => {
-      try{
-        const res = await axios.get(`${BASE_URL}/student/mentorship/request/${studentId}/${alumniId}`)
-        if(res.data.length>0){
+    const getMentorshipRequests = async () => {
+      try {
+        const res = await axios.get(
+          `${BASE_URL}/student/mentorship/request/${studentId}/${alumniId}`,
+        );
+        if (res.data.length > 0) {
           setIsRequested(true);
           setStatus(res.data[0].status);
         }
-      }catch(err){
+      } catch (err) {
         console.log("Error during fetching mentorship req: ", err);
         if (err.response && err.response.data) {
           toast.error(err.response.data.message);
         }
       }
-    }
+    };
     getMentorshipRequests();
-    
-  }, []);
+  }, [handleApprove]);
+
   return (
     <>
       <div className="flex flex-col bg-gray-100">
@@ -157,7 +172,9 @@ const AlumniProfile = () => {
                         Status
                       </button>
 
-                      <button className={`px-6 py-2 border border-white rounded-lg font-bold ${status==="pending" && "bg-yellow-500 hover:bg-yellow-600 transition duration-300"} ${status==="accepted" && "bg-green-500 transition duration-300"} ${status==="rejected" && "bg-red-500 transition duration-300"}`}>
+                      <button
+                        className={`px-6 py-2 border border-white rounded-lg font-bold ${status === "pending" && "bg-yellow-500 hover:bg-yellow-600 transition duration-300"} ${status === "accepted" && "bg-green-500 transition duration-300"} ${status === "rejected" && "bg-red-500 transition duration-300"}`}
+                      >
                         {status}
                       </button>
                     </div>
@@ -275,6 +292,19 @@ const AlumniProfile = () => {
                         </DialogActions>
                       </Dialog>
                     </div>
+                  )}
+                  {role === "admin" && (
+                    <button
+                      disabled={isSubmitting}
+                      className={`px-6 py-2 text-slate-900 rounded-lg font-medium transition ${alumni && alumni.isApproved === true ? "bg-green-500 hover:bg-green-600" : "bg-red-500 hover:bg-red-600"} ${isSubmitting ? "opacity-70 cursor-not-allowed" : "cursor-pointer"}`}
+                      onClick={()=>handleApprove(alumni._id)}
+                    >
+                      {alumni && alumni.isApproved === true ? (
+                        <p>Approved</p>
+                      ) : (
+                        <p>Approve</p>
+                      )}
+                    </button>
                   )}
                 </div>
               </div>

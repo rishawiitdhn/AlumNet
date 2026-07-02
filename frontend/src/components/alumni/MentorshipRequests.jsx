@@ -17,7 +17,7 @@ const MentorshipRequests = ({ isFull, isChanged, setIsChanged }) => {
 
   const [mentorshipRequests, setMentorshipRequests] = useState([{}]);
   const [clicked, setClicked] = useState(false);
-
+  const [alumni, setAlumni] = useState({});
   const handleAccept = async (id) => {
     try {
       setClicked(!clicked);
@@ -72,7 +72,7 @@ const MentorshipRequests = ({ isFull, isChanged, setIsChanged }) => {
     getMentorshipRequests();
   }, [clicked]);
 
-  
+
   return (
     <>
       <div className="">

@@ -140,7 +140,6 @@ const MyMentorships = () => {
     if (!conversationId) return;
 
     const interval = setInterval(() => {
-      console.log("fired");
       setRefresh((prev) => !prev);
     }, 4000);
 
@@ -206,9 +205,11 @@ const MyMentorships = () => {
           alumni={alumni}
         />
 
+        {alumni && alumni.isApproved===false && <div className="flex justify-center m-5">
+            <p className="text-red-500 text-lg font-medium bg-blue-300 py-1 px-3 rounded-xl">You are not Verified till now!</p>
+          </div>}
         {/* Chat Container */}
-        {/* CHAT INTERFACE SPLIT CONTAINER */}
-        <div className="flex-1 flex min-w-0 overflow-hidden relative">
+        {alumni && alumni.isApproved===true && <div className="flex-1 flex min-w-0 overflow-hidden relative">
           {/* Conversation List Sidebar */}
           <aside
             className={`absolute inset-y-0 left-0 z-10 w-full sm:w-80 md:w-90 border-r border-slate-200/80 bg-white flex flex-col shrink-0 transition-transform duration-300 md:static md:translate-x-0 ${
@@ -337,18 +338,6 @@ const MyMentorships = () => {
                     </p>
                   </div>
                 </div>
-
-                {/* <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
-                  <button className="p-2 text-slate-600 hover:bg-slate-50 rounded-xl border border-slate-100 transition flex items-center justify-center">
-                    <MdVideocam className="w-5 h-5" />
-                  </button>
-                  <button className="p-2 text-slate-600 hover:bg-slate-50 rounded-xl border border-slate-100 transition flex items-center justify-center">
-                    <MdCall className="w-5 h-5" />
-                  </button>
-                  <button className="p-2 text-slate-600 hover:bg-slate-50 rounded-xl border border-slate-100 transition flex items-center justify-center">
-                    <MdMoreVert className="w-5 h-5" />
-                  </button>
-                </div> */}
               </header>
 
               {/* Independent Scroll Container for Conversation Body */}
@@ -490,7 +479,7 @@ const MyMentorships = () => {
               </footer>
             </main>
           )}
-        </div>
+        </div>}
       </div>
 
       {/* Mobile Sidebar Overlay */}

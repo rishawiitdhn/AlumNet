@@ -32,6 +32,7 @@ import { MdOutlineEventNote } from "react-icons/md";
 import { SiJquery } from "react-icons/si";
 import axios from "axios";
 import NavbarLinks from "./NavbarLinks";
+import NavbarLinksMobile from "./NavbarLinksMobile";
 
 const BASE_URL = import.meta.env.VITE_API_URL;
 
@@ -194,65 +195,11 @@ const Navbar = ({role}) => {
                   transformOrigin={{ horizontal: "right", vertical: "top" }}
                   anchorOrigin={{ horizontal: "right", vertical: "bottom" }}
                 > 
-                <div className="sidebar-link md:hidden">
-                  <MenuItem onClick={()=>{
-                    navigate("/");
-                    handleClose();
-                    
-                  }}>
-                    <ListItemIcon>
-                      <FaHome className="text-xl" />
-                    </ListItemIcon>
-                    Home
-                  </MenuItem>
 
-                  <MenuItem onClick={()=>{
-                    navigate("/alumnis");
-                    handleClose();
-                    
-                  }}>
-                    <ListItemIcon>
-                      <FaUserGraduate className="text-xl" />
-                    </ListItemIcon>
-                    Alumni Directory
-                  </MenuItem>
+                {/* Mobile view navigation */}
+                  <NavbarLinksMobile/>
 
-                  <MenuItem onClick={()=>{
-                    navigate("/mentors");
-                    handleClose();
-                    
-                  }}>
-                    <ListItemIcon>
-                      <FaChalkboardTeacher  className="text-xl" />
-                    </ListItemIcon>
-                    Mentorship
-                  </MenuItem>
-
-                  <MenuItem onClick={()=>{
-                    navigate("/events");
-                    handleClose();
-                    
-                  }}>
-                    <ListItemIcon>
-                      <MdOutlineEventNote  className="text-xl" />
-                    </ListItemIcon>
-                    Events
-                  </MenuItem>
-
-                  <MenuItem onClick={()=>{
-                    navigate("/aboutus");
-                    handleClose();
-                    
-                  }}>
-                    <ListItemIcon>
-                      <SiJquery  className="text-xl" />
-                    </ListItemIcon>
-                    About Us
-                  </MenuItem>
-                  <hr className="mx-2 text-slate-300 my-1" />
-                  </div>
-
-                  <MenuItem onClick={handleClose}>
+                  <MenuItem onClick={()=>navigate(`/profile/${userId}`)}>
                     <Avatar /> Profile
                   </MenuItem>
 

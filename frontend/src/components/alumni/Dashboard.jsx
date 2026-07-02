@@ -16,7 +16,6 @@ import {
 } from "react-icons/lu";
 import { IoSchoolOutline } from "react-icons/io5";
 import SidebarLink from "./SidebarLink";
-import ChecklistItem from "./CheckList";
 import Sidebar from "./Sidebar";
 import { toast } from "react-toastify";
 import axios from "axios";
@@ -104,33 +103,7 @@ export default function Dashboard() {
       color: "bg-orange-50 text-orange-600",
     },
   ];
-  const activeMentorships = [
-    {
-      id: 1,
-      name: "Priya Patel",
-      meta: "B.Tech CSE, 3rd Year",
-      time: "10:30 AM",
-      msg: "Last message: Thank you so much for your advice on DSA!",
-      img: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150",
-    },
-    {
-      id: 2,
-      name: "Arjun Verma",
-      meta: "B.Tech IT, 2nd Year",
-      time: "Yesterday",
-      msg: "Last message: Can you suggest some resources for system design?",
-      img: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150",
-    },
-    {
-      id: 3,
-      name: "Neha Gupta",
-      meta: "B.Tech ECE, 3rd Year",
-      time: "2 days ago",
-      msg: "Last message: That was really helpful! I'll keep you updated.",
-      img: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150",
-    },
-  ];
-
+  
   const upcomingEvents = [
     {
       id: 1,
@@ -206,9 +179,9 @@ export default function Dashboard() {
           </div>
 
           {/* LOWER SECTION GRID */}
-          <div className="grid grid-cols-1 xl:grid-cols-3 gap-6 items-start">
+          <div className="gap-6 items-start">
             {/* LEFT 2 COLUMNS (Requests & Active Mentorships) */}
-            <div className="xl:col-span-2 space-y-6">
+            <div className="space-y-6">
               {/* Recent Mentorship Requests */}
               <div className="bg-white border border-slate-100 rounded-2xl shadow-sm p-6">
                 <div className="flex items-center justify-between mb-4">
@@ -236,113 +209,6 @@ export default function Dashboard() {
                   </button>
                 </div>
                 <AcceptedRequests />
-              </div>
-            </div>
-
-            {/* RIGHT COLUMN (Upcoming Events & Profile Strength) */}
-            <div className="space-y-6">
-              {/* Upcoming Events */}
-              <div className="bg-white border border-slate-100 rounded-2xl shadow-sm p-6">
-                <div className="flex items-center justify-between mb-4">
-                  <h3 className="font-bold text-slate-900">Upcoming Events</h3>
-                  <button className="text-xs font-semibold text-blue-600 hover:underline">
-                    View All
-                  </button>
-                </div>
-                <div className="space-y-4">
-                  {upcomingEvents.map((event) => (
-                    <div
-                      key={event.id}
-                      className="flex gap-3 items-start p-2 rounded-xl hover:bg-slate-50/80 transition"
-                    >
-                      {/* Fake Thumbnail placeholder */}
-                      <div className="w-12 h-12 bg-slate-100 rounded-xl shrink-0 flex items-center justify-center text-slate-400">
-                        <LuCalendar size={20} />
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <span
-                          className={`inline-block text-[10px] font-bold px-2 py-0.5 rounded-md mb-1 ${event.type === "Virtual" ? "bg-blue-50 text-blue-600" : "bg-green-50 text-green-600"}`}
-                        >
-                          {event.type}
-                        </span>
-                        <h4 className="font-semibold text-xs text-slate-900 leading-snug line-clamp-2">
-                          {event.title}
-                        </h4>
-                        <p className="text-[11px] text-slate-400 font-medium mt-1">
-                          {event.date}
-                        </p>
-                      </div>
-                      <button
-                        className={`text-xs font-semibold px-2.5 py-1.5 rounded-lg border transition shrink-0 self-center ${event.action === "Join" ? "bg-blue-50 text-blue-600 border-blue-100 hover:bg-blue-100" : "border-slate-200 text-slate-700 hover:bg-slate-50"}`}
-                      >
-                        {event.action}
-                      </button>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Profile Strength */}
-              <div className="bg-white border border-slate-100 rounded-2xl shadow-sm p-6">
-                <h3 className="font-bold text-slate-900 mb-4">
-                  Profile Strength
-                </h3>
-
-                <div className="flex items-center gap-4 mb-5">
-                  {/* Circular Progress Representation */}
-                  <div className="relative w-16 h-16 flex items-center justify-center shrink-0">
-                    <svg
-                      className="w-full h-full transform -rotate-90"
-                      viewBox="0 0 36 36"
-                    >
-                      <path
-                        className="text-slate-100"
-                        strokeWidth="3"
-                        stroke="currentColor"
-                        fill="none"
-                        d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
-                      />
-                      <path
-                        className="text-blue-600"
-                        strokeDasharray="85, 100"
-                        strokeWidth="3"
-                        strokeLinecap="round"
-                        stroke="currentColor"
-                        fill="none"
-                        d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
-                      />
-                    </svg>
-                    <span className="absolute text-sm font-bold text-slate-800">
-                      85%
-                    </span>
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-sm text-slate-900">
-                      Your profile looks great!
-                    </h4>
-                    <p className="text-xs text-slate-400 mt-0.5">
-                      Complete your profile to connect with more students.
-                    </p>
-                  </div>
-                </div>
-
-                {/* Checklist */}
-                <div className="space-y-2.5 mb-5">
-                  <ChecklistItem label="Add profile picture" checked />
-                  <ChecklistItem
-                    label="Add your company and position"
-                    checked
-                  />
-                  <ChecklistItem label="Add your skills" checked />
-                  <ChecklistItem
-                    label="Add your LinkedIn profile"
-                    checked={false}
-                  />
-                </div>
-
-                <button className="w-full text-center border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold text-xs py-2 rounded-xl transition">
-                  Edit Profile
-                </button>
               </div>
             </div>
           </div>
